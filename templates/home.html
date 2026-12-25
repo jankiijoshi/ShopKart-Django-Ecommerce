@@ -1,0 +1,489 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopKart - Online Shopping</title>
+
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            🛒 ShopKart
+        </div>
+
+        <div class="location">
+            📍 <span>Deliver to</span>
+            <b>Ahmedabad</b>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search for products, brands and more">
+            <button>🔍</button>
+        </div>
+
+        <div class="account">
+            <span>Hello, Sign in</span>
+            <b>Account & Lists</b>
+        </div>
+
+        <div class="orders">
+            <span>Returns</span>
+            <b>& Orders</b>
+        </div>
+
+        <div class="cart">
+            🛒 <b>Cart</b>
+        </div>
+
+    </header>
+
+
+    <!-- CATEGORY NAVIGATION -->
+
+    <nav class="category-bar">
+
+        <div class="all">☰ All</div>
+
+        <a href="#">Today's Deals</a>
+        <a href="#">Electronics</a>
+        <a href="#">Fashion</a>
+        <a href="#">Home & Kitchen</a>
+        <a href="#">Beauty</a>
+        <a href="#">Grocery</a>
+        <a href="#">Books</a>
+        <a href="#">New Arrivals</a>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p>WELCOME TO SHOPKART</p>
+
+            <h1>
+                Great Products.<br>
+                Great Prices.
+            </h1>
+
+            <p class="hero-text">
+                Discover amazing deals on everything you love.
+            </p>
+
+            <button class="shop-btn">
+                Shop Now →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORY CARDS -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>Shop by Category</h2>
+            <a href="#">See all</a>
+        </div>
+
+        <div class="categories">
+
+            <div class="category-card">
+                <div class="category-icon">📱</div>
+                <h3>Electronics</h3>
+                <p>Latest gadgets</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">👕</div>
+                <h3>Fashion</h3>
+                <p>Trending styles</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🏠</div>
+                <h3>Home</h3>
+                <p>Make your home better</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">💄</div>
+                <h3>Beauty</h3>
+                <p>Beauty essentials</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🥫</div>
+                <h3>Grocery</h3>
+                <p>Daily essentials</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📚</div>
+                <h3>Books</h3>
+                <p>Read & learn</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DEALS SECTION -->
+
+    <section class="section deals-section">
+
+        <div class="section-heading">
+
+            <h2>🔥 Today's Deals</h2>
+
+            <a href="#">View all deals →</a>
+
+        </div>
+
+
+        <div class="products">
+
+            <!-- PRODUCT 1 -->
+
+            <div class="product-card">
+
+                <div class="discount">
+                    35% OFF
+                </div>
+
+                <div class="product-image">
+                    🎧
+                </div>
+
+                <h3>Wireless Headphones</h3>
+
+                <p class="rating">
+                    ⭐⭐⭐⭐⭐ <span>(245)</span>
+                </p>
+
+                <p class="price">
+                    ₹1,299
+                    <del>₹1,999</del>
+                </p>
+
+                <button class="cart-btn">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+
+            <div class="product-card">
+
+                <div class="discount">
+                    25% OFF
+                </div>
+
+                <div class="product-image">
+                    👟
+                </div>
+
+                <h3>Running Shoes</h3>
+
+                <p class="rating">
+                    ⭐⭐⭐⭐☆ <span>(189)</span>
+                </p>
+
+                <p class="price">
+                    ₹1,499
+                    <del>₹1,999</del>
+                </p>
+
+                <button class="cart-btn">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+
+            <div class="product-card">
+
+                <div class="discount">
+                    40% OFF
+                </div>
+
+                <div class="product-image">
+                    ⌚
+                </div>
+
+                <h3>Smart Watch</h3>
+
+                <p class="rating">
+                    ⭐⭐⭐⭐⭐ <span>(321)</span>
+                </p>
+
+                <p class="price">
+                    ₹1,799
+                    <del>₹2,999</del>
+                </p>
+
+                <button class="cart-btn">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 4 -->
+
+            <div class="product-card">
+
+                <div class="discount">
+                    30% OFF
+                </div>
+
+                <div class="product-image">
+                    🎒
+                </div>
+
+                <h3>Travel Backpack</h3>
+
+                <p class="rating">
+                    ⭐⭐⭐⭐☆ <span>(156)</span>
+                </p>
+
+                <p class="price">
+                    ₹899
+                    <del>₹1,299</del>
+                </p>
+
+                <button class="cart-btn">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 5 -->
+
+            <div class="product-card">
+
+                <div class="discount">
+                    20% OFF
+                </div>
+
+                <div class="product-image">
+                    📷
+                </div>
+
+                <h3>Digital Camera</h3>
+
+                <p class="rating">
+                    ⭐⭐⭐⭐⭐ <span>(98)</span>
+                </p>
+
+                <p class="price">
+                    ₹24,999
+                    <del>₹29,999</del>
+                </p>
+
+                <button class="cart-btn">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROMOTIONAL BANNER -->
+
+    <section class="offer">
+
+        <div>
+
+            <h2>Big Savings Are Waiting!</h2>
+
+            <p>
+                Get up to 60% OFF on selected products.
+            </p>
+
+            <button class="shop-btn">
+                Explore Deals →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECOMMENDED -->
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <h2>Recommended for You</h2>
+
+            <a href="#">View more →</a>
+
+        </div>
+
+
+        <div class="products">
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    💻
+                </div>
+
+                <h3>Premium Laptop</h3>
+
+                <p class="rating">
+                    ⭐⭐⭐⭐⭐ <span>(87)</span>
+                </p>
+
+                <p class="price">
+                    ₹54,999
+                </p>
+
+                <button class="cart-btn">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    📱
+                </div>
+
+                <h3>Smartphone</h3>
+
+                <p class="rating">
+                    ⭐⭐⭐⭐⭐ <span>(432)</span>
+                </p>
+
+                <p class="price">
+                    ₹18,999
+                </p>
+
+                <button class="cart-btn">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    👜
+                </div>
+
+                <h3>Women's Handbag</h3>
+
+                <p class="rating">
+                    ⭐⭐⭐⭐☆ <span>(123)</span>
+                </p>
+
+                <p class="price">
+                    ₹1,299
+                </p>
+
+                <button class="cart-btn">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    🍳
+                </div>
+
+                <h3>Kitchen Set</h3>
+
+                <p class="rating">
+                    ⭐⭐⭐⭐⭐ <span>(204)</span>
+                </p>
+
+                <p class="price">
+                    ₹999
+                </p>
+
+                <button class="cart-btn">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-top">
+
+            <div>
+                <h3>ShopKart</h3>
+                <p>Your one-stop online shopping destination.</p>
+            </div>
+
+            <div>
+                <h4>Get to Know Us</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Contact Us</a>
+            </div>
+
+            <div>
+                <h4>Make Money With Us</h4>
+                <a href="#">Sell on ShopKart</a>
+                <a href="#">Advertise Products</a>
+                <a href="#">Become a Partner</a>
+            </div>
+
+            <div>
+                <h4>Customer Service</h4>
+                <a href="#">Your Account</a>
+                <a href="#">Returns</a>
+                <a href="#">Help Center</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ShopKart. All Rights Reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>

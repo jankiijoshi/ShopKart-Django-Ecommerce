@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ category.c_name }} - ShopKart</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #eaeded;
+            color: #111;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 65px;
+            background-color: #131921;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+
+        /* ================= CATEGORY HEADER ================= */
+
+        .category-header {
+            background-color: white;
+            padding: 25px 40px;
+
+            border-bottom: 1px solid #ddd;
+        }
+
+        .category-header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .category-header p {
+            margin: 8px 0 0;
+            color: #565959;
+            font-size: 14px;
+        }
+
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .container {
+            width: 94%;
+            max-width: 1450px;
+            margin: 25px auto;
+        }
+
+
+        /* ================= PRODUCT GRID ================= */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+
+        /* ================= PRODUCT CARD ================= */
+
+        .product-card {
+            background-color: white;
+            padding: 18px;
+
+            border-radius: 7px;
+
+            min-height: 390px;
+
+            transition: 0.2s;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .product-card:hover {
+            box-shadow: 0 5px 18px rgba(0,0,0,0.18);
+            transform: translateY(-3px);
+        }
+
+
+        /* ================= PRODUCT IMAGE ================= */
+
+        .product-image {
+            width: 100%;
+            height: 240px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background-color: #f7f7f7;
+
+            border-radius: 5px;
+
+            margin-bottom: 15px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            border-radius: 5px;
+        }
+
+
+        /* ================= PRODUCT NAME ================= */
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 500;
+
+            color: #111;
+
+            margin-bottom: 8px;
+
+            text-decoration: none;
+
+            display: block;
+        }
+
+        .product-name:hover {
+            color: #007185;
+        }
+
+
+        /* ================= PRICE ================= */
+
+        .price {
+            color: #b12704;
+
+            font-size: 23px;
+            font-weight: bold;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* ================= VIEW BUTTON ================= */
+
+        .view-btn {
+            display: block;
+
+            width: 100%;
+
+            text-align: center;
+
+            padding: 10px;
+
+            background-color: #ffd814;
+
+            color: #111;
+
+            text-decoration: none;
+
+            border-radius: 20px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            margin-top: 15px;
+        }
+
+        .view-btn:hover {
+            background-color: #f7ca00;
+        }
+
+
+        /* ================= EMPTY ================= */
+
+        .empty {
+            background-color: white;
+
+            padding: 60px;
+
+            text-align: center;
+
+            border-radius: 8px;
+        }
+
+        .empty h2 {
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #666;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1100px) {
+
+            .products {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 750px) {
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar {
+                padding: 0 15px;
+            }
+
+            .category-header {
+                padding: 20px;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            🛒 ShopKart
+        </div>
+
+        <a href="{% url 'category_show' %}" class="back-link">
+            ← All Categories
+        </a>
+
+    </div>
+
+
+
+    <!-- ================= CATEGORY HEADER ================= -->
+
+    <div class="category-header">
+
+        <h1>
+            {{ category.c_name }}
+        </h1>
+
+        <p>
+            Explore products available in this category
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= PRODUCTS ================= -->
+
+    <div class="container">
+
+        <div class="products">
+
+
+            {% for product in products %}
+
+
+                <div class="product-card">
+
+
+                    <!-- PRODUCT IMAGE -->
+
+                    <a href="{% url 'detail' product.id %}">
+
+                        <div class="product-image">
+
+                            {% if product.img1 %}
+
+                                <img
+                                    src="{{ product.img1.url }}"
+                                    alt="{{ product.name }}"
+                                >
+
+                            {% endif %}
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- PRODUCT NAME -->
+
+                    <a
+                        href="{% url 'detail' product.id %}"
+                        class="product-name"
+                    >
+
+                        {{ product.name }}
+
+                    </a>
+
+
+
+                    <!-- PRICE -->
+
+                    <div class="price">
+
+                        ₹{{ product.price }}
+
+                    </div>
+
+
+
+                    <!-- VIEW PRODUCT -->
+
+                    <a
+                        href="{% url 'detail' product.id %}"
+                        class="view-btn"
+                    >
+
+                        View Product
+
+                    </a>
+
+
+                </div>
+
+
+            {% empty %}
+
+
+                <div class="empty">
+
+                    <h2>
+                        No Products Available
+                    </h2>
+
+                    <p>
+                        There are currently no products in
+                        {{ category.c_name }}.
+                    </p>
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>

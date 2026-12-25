@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Update Product - ShopKart</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+        }
+
+        .container {
+            width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #131921;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            padding: 8px;
+        }
+
+        .current-image {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 5px;
+            background: #ff9900;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #e68a00;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Update Product</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+
+        <!-- Product Name -->
+
+        <label>Product Name</label>
+
+        <input
+            type="text"
+            name="p_name"
+            value="{{ data.name }}"
+            placeholder="Enter product name"
+            required
+        >
+
+
+        <!-- Price -->
+
+        <label>Price</label>
+
+        <input
+            type="number"
+            name="p_price"
+            value="{{ data.price }}"
+            placeholder="Enter product price"
+            min="0"
+            step="0.01"
+            required
+        >
+
+
+        <!-- Description -->
+
+        <label>Description</label>
+
+        <textarea
+            name="p_desc"
+            placeholder="Enter product description"
+            required
+        >{{ data.desc }}</textarea>
+
+
+        <!-- Quantity -->
+
+        <label>Quantity</label>
+
+        <input
+            type="number"
+            name="p_qty"
+            value="{{ data.qty }}"
+            placeholder="Enter available quantity"
+            min="0"
+            required
+        >
+
+
+        <!-- Image 1 -->
+
+        <label>Product Image 1</label>
+
+        {% if data.img1 %}
+            <img
+                src="{{ data.img1.url }}"
+                class="current-image"
+            >
+        {% endif %}
+
+        <input
+            type="file"
+            name="p_img1"
+            accept="image/*"
+        >
+
+
+        <!-- Image 2 -->
+
+        <label>Product Image 2</label>
+
+        {% if data.img2 %}
+            <img
+                src="{{ data.img2.url }}"
+                class="current-image"
+            >
+        {% endif %}
+
+        <input
+            type="file"
+            name="p_img2"
+            accept="image/*"
+        >
+
+
+        <!-- Image 3 -->
+
+        <label>Product Image 3</label>
+
+        {% if data.img3 %}
+            <img
+                src="{{ data.img3.url }}"
+                class="current-image"
+            >
+        {% endif %}
+
+        <input
+            type="file"
+            name="p_img3"
+            accept="image/*"
+        >
+
+
+        <!-- Category -->
+
+        <label>Category</label>
+
+        <select name="cat" required>
+
+            {% for category in categories %}
+
+                <option
+                    value="{{ category.id }}"
+                    {% if category.id == data.cat.id %}
+                        selected
+                    {% endif %}
+                >
+                    {{ category.c_name }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- Submit -->
+
+        <button type="submit" class="submit-btn">
+            Update Product
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Banner List</title>
+</head>
+
+<body>
+
+    <h1>Banner List</h1>
+
+    <a href="{% url 'banner_add' %}">
+        + Add Banner
+    </a>
+
+    <hr>
+
+    {% for banner in banners %}
+
+        <div>
+
+            <h3>Banner {{ banner.id }}</h3>
+
+            <img
+                src="{{ banner.b_img1.url }}"
+                width="250"
+            >
+
+            <img
+                src="{{ banner.b_img2.url }}"
+                width="250"
+            >
+
+            <img
+                src="{{ banner.b_img3.url }}"
+                width="250"
+            >
+
+            <br><br>
+
+            <a href="{% url 'banner_update' banner.id %}">
+                Update
+            </a>
+
+            |
+
+            <a href="{% url 'banner_delete' banner.id %}">
+                Delete
+            </a>
+
+        </div>
+
+        <hr>
+
+    {% empty %}
+
+        <h3>No Banner Found</h3>
+
+    {% endfor %}
+
+</body>
+
+</html>

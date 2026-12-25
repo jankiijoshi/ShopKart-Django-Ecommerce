@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Banner</title>
+</head>
+
+<body>
+
+    <h1>Add Banner</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label>Banner Image 1</label>
+        <input
+            type="file"
+            name="b_img1"
+            required
+        >
+
+        <br><br>
+
+        <label>Banner Image 2</label>
+        <input
+            type="file"
+            name="b_img2"
+            required
+        >
+
+        <br><br>
+
+        <label>Banner Image 3</label>
+        <input
+            type="file"
+            name="b_img3"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">
+            Add Banner
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'banner_show' %}">
+        View Banners
+    </a>
+
+</body>
+
+</html>
